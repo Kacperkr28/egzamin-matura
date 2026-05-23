@@ -39,7 +39,7 @@ $query4changed = "SELECT maturzysta_id, AVG(punkty) AS Wynik FROM wynik GROUP BY
             }
 
 
-$id_from_get = (int)($_GET["id"] ?? 0);
+$id_from_get = $_GET["id"] ?? null;
 $individual_score = "";
 
 $query5 = "SELECT a.rok, a.sesja, a.przedmiot, w.punkty, imie, nazwisko FROM arkusz a JOIN wynik w ON a.symbol = w.symbol JOIN maturzysta m ON m.id = w.maturzysta_id WHERE w.maturzysta_id = $id_from_get;";
@@ -77,7 +77,7 @@ while ($row5 = mysqli_fetch_assoc($result5)) {
 
     <div id="right">
     <section id="right-top">
-        <?php echo "<h1>".$name . " " . $surname."</h1>" . "<br>" . $individual_score ?>
+        <?php echo "<h1>".$name . " " . $surname."</h1>" . $individual_score ?>
     </section>
 
     <section id="right-bottom">
